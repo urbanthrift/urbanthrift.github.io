@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Urban Thrift · Premium Thrift Streetwear India</title>
-<meta name="description" content="Hand-picked thrift jackets, jeans and tees. Asli Style, Asli Price. Free delivery across India.">
+<meta name="description" content="Hand-picked thrift jackets, jeans and tees. Asli Style, Asli Price. All India delivery, partial COD, free delivery above ₹999.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Urban Thrift · Asli Style, Asli Price">
-<meta property="og:description" content="Premium thrift jackets ₹399, jeans ₹299, tees ₹249. Order on WhatsApp. Free delivery across India.">
+<meta property="og:description" content="Premium thrift jackets ₹399, jeans ₹299, tees ₹249. Order on WhatsApp. All India delivery, partial COD, free delivery above ₹999.">
 <meta property="og:image" content="https://urbanthrift.github.io/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -156,9 +156,9 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 <div class="hero"><div class="wrap hg">
 <div><div class="eyebrow">Premium thrift streetwear · India</div>
 <h1>Asli style.<span>Asli price.</span></h1>
-<p>Hand-picked jackets, jeans and tees with real street character. Sharp fits, honest prices, free delivery across India.</p>
+<p>Hand-picked jackets, jeans and tees with real street character. Sharp fits, honest prices. Delivery all over India, partial COD, and free delivery above ₹999.</p>
 <div class="cta-row"><a class="btn" href="#shop">Shop the drop</a><a class="btn ghost" href="https://instagram.com/urbanthriftin">DM to order</a></div>
-<div class="hstat"><div><b id="n1">0</b><span>Pieces live</span></div><div><b>₹399</b><span>Jackets</span></div><div><b>Pan-India</b><span>Delivery</span></div></div></div>
+<div class="hstat"><div><b id="n1">0</b><span>Pieces live</span></div><div><b>₹399</b><span>Jackets</span></div><div><b>₹999+</b><span>Free delivery</span></div></div></div>
 <div class="stack"><div class="hc a"><img id="h1i" alt=""><em>Jackets</em></div><div class="hc b"><img id="h2i" alt=""><em>Track</em></div><div class="hc c"><img id="h3i" alt=""><em>Windbreaker</em></div></div>
 </div></div>
 <div class="mq" aria-hidden="true"><div id="mqt"></div></div>
@@ -166,7 +166,7 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 <section id="shop"><div class="wrap">
 <span class="kick rv">The collection</span><h2 class="rv">Pick your piece.</h2>
 <p class="sub rv">Every piece is unique and stock moves fast. Tap + to select pieces, then send your order on WhatsApp.</p>
-<div class="offer rv">Jackets ₹399 · Jeans ₹299 · Tees ₹249 · Any 5 tees ₹999 · Free delivery all over India</div>
+<div class="offer rv">Jackets ₹399 · Jeans ₹299 · Tees ₹249 · Any 5 tees ₹999 · Free delivery above ₹999 · Partial COD</div>
 <div class="tools rv"><div class="srch"><input id="q" type="search" placeholder="Search jackets, brands, colours" oninput="Q=this.value;draw()" aria-label="Search"><select id="sort" onchange="SORT=this.value;draw()" aria-label="Sort"><option value="f">Sort: Featured</option><option value="pl">Price: low to high</option><option value="ph">Price: high to low</option><option value="az">Name: A to Z</option></select><button class="btn ghost sm" id="ftg" onclick="document.getElementById('fp').classList.toggle('open')">Filters</button></div>
 <div id="fp" class="fp"><div><b>Size</b><div id="fs" class="chips"></div></div><div><b>Colour</b><div id="fc" class="chips"></div></div></div></div>
 <div class="tabs" id="tabs"></div><div class="rbar"><span id="rc"></span><button id="clr" class="lnk" onclick="clearF()">Clear all</button></div><div class="grid" id="grid"></div>
@@ -196,8 +196,8 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 <section id="faq"><div class="wrap">
 <span class="kick rv">Good to know</span><h2 class="rv">Questions</h2><p class="sub rv">Quick answers before you order.</p>
 <details class="rv"><summary>Is every piece one-of-a-kind?</summary><p>Jackets and jeans are thrift pieces, so most designs and sizes are limited. Tees are surplus stock with more sizes available.</p></details>
-<details class="rv"><summary>Do you deliver across India?</summary><p>Yes. Add your pincode to the order and we will confirm delivery and timing.</p></details>
-<details class="rv"><summary>How do I pay?</summary><p>We share the payment options when you confirm your order on WhatsApp.</p></details>
+<details class="rv"><summary>Do you deliver across India?</summary><p>Yes, we deliver all over India. Delivery is free on orders above ₹999. Add your pincode to the order and we will confirm the timing.</p></details>
+<details class="rv"><summary>How do I pay? Is COD available?</summary><p>We offer partial COD: pay an advance by UPI and the rest on delivery. We share the payment details when you confirm your order on WhatsApp.</p></details>
 <details class="rv"><summary>What if the size does not fit?</summary><p>Ask for exact measurements before ordering and we will help you pick the right size.</p></details>
 </div></section>
 <section class="cta"><div class="wrap"><h2 class="rv">Get yours before it’s gone.</h2>
@@ -258,14 +258,14 @@ lk()}
 function tt(){var n=0,r=0;C.forEach(function(l){var p=P[l.i];if(p.c==="Tees")n+=l.q;else r+=p.v*l.q});return r+Math.floor(n/5)*999+(n%5)*249}
 function chk(){if(!C.length||!document.getElementById("nm").value.trim()||!document.getElementById("ph").value.trim()||!document.getElementById("pin").value.trim()||!document.getElementById("ad").value.trim()){document.getElementById("tot").textContent="Please fill name, phone, pincode and full address first.";return false}return true}
 function lk(){
-document.getElementById("tot").textContent=C.length?"Total: ₹"+tt()+" · Free delivery (5 tees offer applied automatically)":"";
+var T=tt();document.getElementById("tot").textContent=C.length?"Total: ₹"+T+" · "+(T>=999?"Free delivery":"Add ₹"+(999-T)+" more for free delivery")+" (5 tees offer applied automatically)":"";
 var a=document.getElementById("send");
 if(!C.length){a.removeAttribute("href");return}
 var t="Hi Urban Thrift, I want to order:\n";
 C.forEach(function(l,k){var p=P[l.i];t+=(k+1)+". Item #"+p.no+" - "+p.n+" | Size "+l.s+" | Qty "+l.q+(p.p?" | "+p.p:"")+"\n"});
-t+="\nTotal: ₹"+tt()+" (free delivery)\n";t+="\nName: "+document.getElementById("nm").value+"\nPhone: "+document.getElementById("ph").value+"\nPincode: "+document.getElementById("pin").value+"\nAddress: "+document.getElementById("ad").value;
+t+="\nTotal: ₹"+T+(T>=999?" (free delivery)":" (delivery charges extra, free above ₹999)")+"\nPayment: partial COD or full UPI\n";t+="\nName: "+document.getElementById("nm").value+"\nPhone: "+document.getElementById("ph").value+"\nPincode: "+document.getElementById("pin").value+"\nAddress: "+document.getElementById("ad").value;
 a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
-var BM=["Jackets ₹399 · All free size","Jeans ₹299 · Baggy & straight fits","Buy any 5 tees for ₹999","Tees ₹249 · Plain & graphic","Free delivery · Pan-India","Order on WhatsApp"],bi=0,bt=document.getElementById("bt");
+var BM=["Jackets ₹399 · All free size","Jeans ₹299 · Baggy & straight fits","Buy any 5 tees for ₹999","Tees ₹249 · Plain & graphic","Free delivery above ₹999 · Partial COD","Order on WhatsApp"],bi=0,bt=document.getElementById("bt");
 setInterval(function(){bt.className="o";setTimeout(function(){bi=(bi+1)%BM.length;bt.textContent=BM[bi];bt.className=""},350)},3500);
 (function(){var t=document.getElementById("slt"),d=document.getElementById("sld");var n=t.children.length,i=0,tm,x0=null;
 for(var k=0;k<n;k++)(function(k){var b=document.createElement("i");b.onclick=function(){go(k);rs()};d.appendChild(b)})(k);
@@ -275,7 +275,7 @@ t.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:tr
 t.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));rs()}x0=null});go(0);rs()})();
 function pick(n){return P.filter(function(x){return x.img})[n]}
 document.getElementById("h1i").src=P[7].img;document.getElementById("h2i").src=P[2].img;document.getElementById("h3i").src=P[8].img;
-var mq="";["Jackets ₹399","Jeans ₹299","Tees ₹249","Any 5 tees ₹999","Free delivery pan-India","Asli style · Asli price"].forEach(function(t){mq+="<span>"+t+"</span><i>✦</i>"});document.getElementById("mqt").innerHTML=mq+mq+mq+mq;
+var mq="";["Jackets ₹399","Jeans ₹299","Tees ₹249","Any 5 tees ₹999","All India delivery","Partial COD","Free delivery above ₹999","Asli style · Asli price"].forEach(function(t){mq+="<span>"+t+"</span><i>✦</i>"});document.getElementById("mqt").innerHTML=mq+mq+mq+mq;
 document.getElementById("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Urban Thrift, I want to know more about your jackets.");
 (function(){var el=document.getElementById("n1"),to=P.length,v=0;var st=setInterval(function(){v+=1;el.textContent=v;if(v>=to)clearInterval(st)},35)})();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
