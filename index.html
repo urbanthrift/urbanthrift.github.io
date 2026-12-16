@@ -14,6 +14,9 @@
 <meta property="og:url" content="https://urbanthrift.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0a09">
+<link rel="canonical" href="https://urbanthrift.github.io/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -140,6 +143,10 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 .szl{display:block;color:var(--mut);font-size:12px;letter-spacing:.1em;margin-top:2px}
 .ph img{opacity:0;transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.ph img.ld{opacity:1}
 .item.sold .ph img{filter:grayscale(1);opacity:.4}.item.sold .info h3,.item.sold .pr{opacity:.5}.sb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--fg);color:#111;padding:8px 20px;border-radius:999px;font:800 12px Manrope;letter-spacing:.24em;text-transform:uppercase;z-index:1}.add[disabled]{opacity:.35;cursor:not-allowed}.add[disabled]:hover{background:var(--bg2);border-color:var(--line);transform:none}
+.pg{margin:14px 0 6px}.pg small{display:block;color:var(--mut);font-size:13px;margin:10px 0 6px}.pg small b{color:var(--gold)}.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rust),var(--gold));transition:width .5s}
+a.lnk{display:inline-block;margin-top:4px}
+#rvw{margin-top:56px}#rvw h3{font-size:30px;margin-bottom:16px}.rvr{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
+.rvc{flex:0 0 150px;cursor:pointer}.rvc img{width:150px;aspect-ratio:4/5;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:block}.rvc span{display:block;font-size:13px;line-height:1.3;margin-top:6px}.rvc em{font-style:normal;color:var(--gold);font-size:13px;font-weight:700}
 .none{grid-column:1/-1;text-align:center;padding:60px 20px;border:1px dashed var(--line);border-radius:22px;color:var(--mut)}
 #toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--fg);color:#111;padding:13px 24px;border-radius:999px;font:700 13px Manrope;letter-spacing:.08em;opacity:0;pointer-events:none;transition:.35s;z-index:70;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -170,7 +177,7 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 <div class="offer rv">Jackets ₹399 · Jeans ₹299 · Tees ₹249 · Any 5 tees ₹999 · Free delivery above ₹999 · Partial COD</div>
 <div class="tools rv"><div class="srch"><input id="q" type="search" placeholder="Search jackets, brands, colours" oninput="Q=this.value;draw()" aria-label="Search"><select id="sort" onchange="SORT=this.value;draw()" aria-label="Sort"><option value="f">Sort: Featured</option><option value="pl">Price: low to high</option><option value="ph">Price: high to low</option><option value="az">Name: A to Z</option></select><button class="btn ghost sm" id="ftg" onclick="document.getElementById('fp').classList.toggle('open')">Filters</button></div>
 <div id="fp" class="fp"><div><b>Size</b><div id="fs" class="chips"></div></div><div><b>Colour</b><div id="fc" class="chips"></div></div></div></div>
-<div class="tabs" id="tabs"></div><div class="rbar"><span id="rc"></span><button id="clr" class="lnk" onclick="clearF()">Clear all</button></div><div class="grid" id="grid"></div>
+<div class="tabs" id="tabs"></div><div class="rbar"><span id="rc"></span><button id="clr" class="lnk" onclick="clearF()">Clear all</button></div><div class="grid" id="grid"></div><div id="rvw"></div>
 </div></section>
 <section class="alt" id="how"><div class="wrap">
 <span class="kick rv">Simple &amp; fast</span><h2 class="rv">How to order</h2><p class="sub rv">No account needed.</p>
@@ -208,7 +215,7 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 <a id="wa" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
 <div id="ov" onclick="tog(false)"></div>
 <aside id="cart"><div class="ch"><h3>Your order</h3><button class="x" onclick="tog(false)" aria-label="Close">×</button></div><div id="lines"></div><div class="cf"><div id="tot" style="color:var(--gold);font-size:16px;font-weight:600"></div><input id="nm" placeholder="Your name" oninput="lk()"><input id="ph" placeholder="Your phone number" inputmode="tel" oninput="lk()"><input id="pin" placeholder="Pincode" inputmode="numeric" oninput="lk()"><textarea id="ad" rows="3" placeholder="Full address (house, street, place, district, state)" oninput="lk()"></textarea><a class="btn" id="send" href="#" target="_blank" rel="noopener" onclick="return chk()">Send order on WhatsApp</a></div></aside>
-<dialog id="qd"><button class="dx" onclick="qd.close()" aria-label="Close">×</button><div class="qg"><img id="qi" alt=""><div><small id="qc" style="color:var(--rust);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:11px"></small><h3 id="qn"></h3><div id="qp" class="pr" style="font-size:22px"></div><select id="qs"></select><button class="btn" id="qa">Add to order</button><a class="btn ghost" id="qw" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div></dialog>
+<dialog id="qd"><button class="dx" onclick="qd.close()" aria-label="Close">×</button><div class="qg"><img id="qi" alt=""><div><small id="qc" style="color:var(--rust);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:11px"></small><h3 id="qn"></h3><div id="qp" class="pr" style="font-size:22px"></div><select id="qs"></select><button class="btn" id="qa">Add to order</button><a class="btn ghost" id="qw" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a><a class="btn ghost" id="qsh" href="#" target="_blank" rel="noopener">Share on WhatsApp</a></div></div></dialog>
 <script>
 var WA="916238476326";
 var PIXEL="";   /* Meta Pixel ID, e.g. 123456789012345 */
@@ -245,21 +252,35 @@ chips("fs",SIZES,FS);chips("fc",COL.map(function(c){return[c[0],c[0]]}),FC);
 var nf=Object.keys(FS).concat(Object.keys(FC)).filter(function(k){return FS[k]||FC[k]}).length;document.getElementById("ftg").textContent="Filters"+(nf?" ("+nf+")":"");
 var r=vis();document.getElementById("rc").textContent="Showing "+r.length+" of "+P.length+" pieces"+(P.some(function(x){return x.sold})?" ("+P.filter(function(x){return x.sold}).length+" sold)":"");document.getElementById("clr").style.visibility=anyF()?"visible":"hidden";
 grid.innerHTML=r.length?r.map(function(o){var x=o.x,i=o.i,sv=SAVED.indexOf(x.no)>-1;
-return '<div class="item'+(x.sold?' sold':'')+'"><div class="ph" onclick="qv('+i+')"><img src="'+x.img+'" alt="'+x.n+'" onload="this.classList.add(\'ld\')"><span class="no">#'+x.no+'</span>'+(x.sold?'<span class="sb">Sold</span>':'')+'<button class="hrt'+(sv?" on":"")+'" onclick="save('+x.no+',event)" aria-label="Save">'+(sv?"♥":"♡")+'</button><span class="qv">Quick view</span></div><div class="info"><div><small>'+x.c+'</small><h3>'+x.n+'</h3><span class="pr">'+(x.p||"Ask for price")+'</span><span class="szl">'+(x.z||[]).join(" · ")+'</span></div><button class="add" '+(x.sold?'disabled':'')+' onclick="add('+i+')" aria-label="Add '+x.n+'">+</button></div></div>'}).join(""):'<div class="none">No pieces match these filters.<br><button class="lnk" style="margin-top:12px" onclick="cur=\'All\';clearF()">Clear all filters</button></div>';
+return '<div class="item'+(x.sold?' sold':'')+'"><div class="ph" onclick="qv('+i+')"><img src="'+x.img+'" alt="'+x.n+'" onload="this.classList.add(\'ld\')"><span class="no">#'+x.no+'</span>'+(x.sold?'<span class="sb">Sold</span>':'')+'<button class="hrt'+(sv?" on":"")+'" onclick="save('+x.no+',event)" aria-label="Save">'+(sv?"♥":"♡")+'</button><span class="qv">Quick view</span></div><div class="info"><div><small>'+x.c+'</small><h3>'+x.n+'</h3><span class="pr">'+(x.p||"Ask for price")+'</span><span class="szl">'+(x.z||[]).join(" · ")+'</span>'+(x.sold?'<a class="lnk" target="_blank" rel="noopener" onclick="ev(\'Contact\')" href="'+sim(x)+'">Ask for similar</a>':'')+'</div><button class="add" '+(x.sold?'disabled':'')+' onclick="add('+i+')" aria-label="Add '+x.n+'">+</button></div></div>'}).join(""):'<div class="none">No pieces match these filters.<br><button class="lnk" style="margin-top:12px" onclick="cur=\'All\';clearF()">Clear all filters</button></div>';
 Array.prototype.forEach.call(grid.querySelectorAll("img"),function(im){if(im.complete)im.classList.add("ld")})}
 draw();
+function sim(x){return "https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Urban Thrift, I wanted Item #"+x.no+" - "+x.n+" but it is sold. Do you have something similar?")}
+var RV=[];try{RV=JSON.parse(localStorage.getItem("ut_rv")||"[]")}catch(e){}
+function rvw(){var el=document.getElementById("rvw");var L=RV.map(function(n){return P.filter(function(x){return x.no===n})[0]}).filter(Boolean);
+if(!L.length){el.innerHTML="";return}
+el.innerHTML='<h3>Recently viewed</h3><div class="rvr">'+L.map(function(x){return '<div class="rvc" onclick="qv('+P.indexOf(x)+')"><img src="'+x.img+'" alt="'+x.n+'"><span>'+x.n+'</span><em>'+(x.p||"")+'</em></div>'}).join("")+'</div>'}
 function qv(i){var x=P[i];document.getElementById("qi").src=x.img;document.getElementById("qi").alt=x.n;document.getElementById("qc").textContent=x.c+" · Item #"+x.no;document.getElementById("qn").textContent=x.n;document.getElementById("qp").textContent=x.p||"Ask for price";
 var s=document.getElementById("qs");s.innerHTML=(x.z||SZ).map(function(z){return "<option>"+z+"</option>"}).join("");
 var qa=document.getElementById("qa");qa.disabled=!!x.sold;qa.textContent=x.sold?"Sold":"Add to order";qa.onclick=function(){add(i,s.value);qd.close()};ev("ViewContent",{content_name:x.n,content_ids:[String(x.no)],content_type:"product",value:x.v,currency:"INR"});
-document.getElementById("qw").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Urban Thrift, I am interested in Item #"+x.no+" - "+x.n+". Is it available?");qd.showModal()}
-qd.addEventListener("click",function(e){if(e.target===qd)qd.close()});
+var qw=document.getElementById("qw");qw.textContent=x.sold?"Ask for similar":"Ask on WhatsApp";qw.href=x.sold?sim(x):"https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Urban Thrift, I am interested in Item #"+x.no+" - "+x.n+". Is it available?");
+document.getElementById("qsh").href="https://wa.me/?text="+encodeURIComponent("Check this out on Urban Thrift: "+x.n+" https://urbanthrift.github.io/#item-"+x.no);
+RV=RV.filter(function(n){return n!==x.no});RV.unshift(x.no);RV=RV.slice(0,8);try{localStorage.setItem("ut_rv",JSON.stringify(RV))}catch(e){}rvw();
+try{history.replaceState(null,"","#item-"+x.no)}catch(e){}
+qd.showModal()}
+qd.addEventListener("click",function(e){if(e.target===qd)qd.close()});qd.addEventListener("close",function(){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}});
 var C=[],SZ=["S","M","L","XL","Free"];
 function tog(o){document.getElementById("cart").className=o?"on":"";document.getElementById("ov").style.display=o?"block":"none"}
 function add(i,s){if(P[i].sold){toast("Sorry, this piece is sold");return}ev("AddToCart",{content_name:P[i].n,content_ids:[String(P[i].no)],content_type:"product",value:P[i].v,currency:"INR"});var f=C.filter(function(l){return l.i===i&&(!s||l.s===s)})[0];if(f){f.q++}else{C.push({i:i,s:s||(P[i].z||SZ)[0],q:1})}rc();tog(true);toast("Added to your order");var cb=document.getElementById("cc").parentNode;cb.classList.remove("bump");void cb.offsetWidth;cb.classList.add("bump")}
 function qty(k,d){C[k].q+=d;if(C[k].q<1)C.splice(k,1);rc()}
+function prog(){if(!C.length)return"";var T=tt(),n=0;C.forEach(function(l){if(P[l.i].c==="Tees")n+=l.q});
+var h='<div class="pg">';
+h+=T>=999?'<small><b>Free delivery unlocked</b></small><div class="bar"><i style="width:100%"></i></div>':'<small>Add <b>₹'+(999-T)+'</b> more for free delivery</small><div class="bar"><i style="width:'+Math.round(T/999*100)+'%"></i></div>';
+if(n>0&&n%5!==0){var k=5-n%5;h+='<small>Add <b>'+k+' more tee'+(k>1?"s":"")+'</b> to get any 5 tees for ₹999</small><div class="bar"><i style="width:'+Math.round((n%5)/5*100)+'%"></i></div>'}
+return h+"</div>"}
 function rc(){
 var n=0;C.forEach(function(l){n+=l.q});document.getElementById("cc").textContent=n;
-document.getElementById("lines").innerHTML=C.length?C.map(function(l,k){return '<div class="ln"><div><b>'+P[l.i].n+'</b><br><select onchange="C['+k+'].s=this.value;lk()">'+(P[l.i].z||SZ).map(function(s){return '<option'+(s===l.s?' selected':'')+'>'+s+'</option>'}).join("")+'</select></div><div class="q"><button onclick="qty('+k+',-1)">−</button>'+l.q+'<button onclick="qty('+k+',1)">+</button></div></div>'}).join(""):'<div class="empty">Your cart is empty. Tap + on a piece to start.</div>';
+document.getElementById("lines").innerHTML=C.length?prog()+C.map(function(l,k){return '<div class="ln"><div><b>'+P[l.i].n+'</b><br><select onchange="C['+k+'].s=this.value;lk()">'+(P[l.i].z||SZ).map(function(s){return '<option'+(s===l.s?' selected':'')+'>'+s+'</option>'}).join("")+'</select></div><div class="q"><button onclick="qty('+k+',-1)">−</button>'+l.q+'<button onclick="qty('+k+',1)">+</button></div></div>'}).join(""):'<div class="empty">Your cart is empty. Tap + on a piece to start.</div>';
 lk()}
 function tt(){var n=0,r=0;C.forEach(function(l){var p=P[l.i];if(p.c==="Tees")n+=l.q;else r+=p.v*l.q});return r+Math.floor(n/5)*999+(n%5)*249}
 function chk(){if(!C.length||!document.getElementById("nm").value.trim()||!document.getElementById("ph").value.trim()||!document.getElementById("pin").value.trim()||!document.getElementById("ad").value.trim()){document.getElementById("tot").textContent="Please fill name, phone, pincode and full address first.";return false}ev("InitiateCheckout",{value:tt(),currency:"INR",num_items:C.reduce(function(n,l){return n+l.q},0)});return true}
@@ -291,6 +312,11 @@ if(SHEET){fetch(SHEET+(SHEET.indexOf("?")>-1?"&":"?")+"t="+Date.now(),{cache:"no
 P.forEach(function(x){if(m[x.no]!==undefined)x.sold=m[x.no]==="sold"});C=C.filter(function(l){return !P[l.i].sold});rc();draw()}).catch(function(){})}
 window.addEventListener("scroll",function(){var h=document.documentElement;document.getElementById("pb").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
 rc();
+(function(){var s=document.createElement("script");s.type="application/ld+json";s.text=JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Urban Thrift","url":"https://urbanthrift.github.io/","sameAs":["https://instagram.com/urbanthriftin"]},{"@type":"WebSite","name":"Urban Thrift","url":"https://urbanthrift.github.io/"},{"@type":"ItemList","name":"Urban Thrift collection","itemListElement":P.map(function(x,i){return{"@type":"ListItem","position":i+1,"url":"https://urbanthrift.github.io/#item-"+x.no,"name":x.n}})}]});document.head.appendChild(s)})();
+rvw();
+function hashOpen(){var m=location.hash.match(/^#item-(\d+)$/);if(m){var i=P.map(function(x){return x.no}).indexOf(parseInt(m[1],10));if(i>-1&&!qd.open)qv(i)}}
+hashOpen();window.addEventListener("hashchange",hashOpen);
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(function(){});
 </script>
 </body>
 </html>
