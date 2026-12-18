@@ -188,6 +188,33 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}#wa{display:non
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.grid.g1{grid-template-columns:minmax(0,1fr)}
 .info h3{font-size:19px}.info{gap:6px}.add{width:38px;height:38px;font-size:20px}.ph .qv{display:none}#gv{display:inline-block}
 .sl{aspect-ratio:16/10}}
+
+.sw{position:relative;flex:1;min-width:200px}.sw input{width:100%}
+.sug{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;z-index:12;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.sg{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);padding:10px 14px;text-align:left;font:500 14px Manrope;cursor:pointer}.sg:last-child{border:0}.sg:hover{background:var(--bg3)}
+.sg img{width:38px;height:46px;object-fit:cover;border-radius:8px}.sg span{flex:1}.sg em{font-style:normal;color:var(--gold);font-weight:700}.sg.w{color:var(--gold)}
+.vibes{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 18px;scrollbar-width:none}.vibes::-webkit-scrollbar{display:none}
+.vb{flex:0 0 150px;position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);cursor:pointer;padding:0;color:#fff;text-align:left}
+.vb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}.vb:hover img{transform:scale(1.07)}
+.vb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.85))}.vb span{position:absolute;left:12px;right:12px;bottom:12px;z-index:1;font:800 22px/1 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em}.vb small{display:block;font:600 11px Manrope;letter-spacing:.12em;color:var(--gold);margin-top:3px}
+.offr{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:28px}.offr .offer{margin:0}
+.jn{position:absolute;left:12px;top:46px;background:var(--rust);color:#fff;padding:3px 10px;border-radius:999px;font:700 10px Manrope;letter-spacing:.16em;text-transform:uppercase}
+.pinc{margin-top:56px;padding:26px;border:1px solid var(--line);border-radius:22px;background:var(--bg2)}.pinc h3{font-size:28px;margin-bottom:12px}
+.pinr{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.pinr input,.cfind input{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:13px 20px;font:500 15px Manrope;outline:0;width:210px}.pinr input:focus,.cfind input:focus{border-color:var(--gold)}
+#pco{color:var(--mut);font-size:15px;flex:1;min-width:220px}#pco b,.pce b{color:var(--gold)}.pce{font-size:13px;color:var(--mut)}
+.cfind{margin-top:30px}.cfind b{display:block;font:700 11px Manrope;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.revr{display:flex;gap:14px;overflow-x:auto;padding-bottom:12px}.revr img{height:360px;border-radius:16px;border:1px solid var(--line);cursor:zoom-in;flex:none}
+#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:85;overflow:auto;padding:20px;cursor:zoom-out}#lb.on{display:block}#lb img{display:block;width:100%;max-width:960px;margin:0 auto;border-radius:12px}
+.qgal{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/5;max-height:82vh;align-self:start;width:100%}.qgal img{height:100%;min-height:0!important}dialog{max-height:94vh;overflow-y:auto}.qg>.qgal{flex-direction:row;padding:0;gap:0;justify-content:flex-start}.qgal::-webkit-scrollbar{display:none}.qgal img{flex:0 0 100%;scroll-snap-align:start;cursor:zoom-in}
+.qdots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px;pointer-events:none}.qdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45)}.qdots i.on{background:var(--rust)}
+.qd2{padding:34px;display:flex;flex-direction:column;gap:12px;justify-content:center}.qm{margin:0;color:var(--mut);font-size:14px}.qg{align-items:stretch}.qg>.qd2{padding:34px}
+.qb{display:flex;flex-direction:column;gap:12px}
+.ctl b{display:block;font:700 11px Manrope;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:4px 0 8px}.ctr{display:flex;gap:10px}
+.cti{flex:1;min-width:0;cursor:pointer;text-align:left;background:none;border:0;color:var(--fg);padding:0}.cti img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block;min-height:0}.cti span{display:block;font-size:12px;line-height:1.25;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cti em{font-style:normal;color:var(--gold);font-size:12px;font-weight:700}
+.bdw{padding:30px}.bdw h3{font-size:40px;margin-bottom:6px}.bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin:18px 0}
+.bdc{position:relative;cursor:pointer;border:2px solid transparent;border-radius:14px;overflow:hidden}.bdc img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}.bdc span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);font-size:11px;line-height:1.2;padding:6px 8px}.bdc b{position:absolute;right:8px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--rust);display:none;place-items:center;font-size:13px}
+.bdc.on{border-color:var(--rust)}.bdc.on b{display:grid}#bda[disabled]{opacity:.45;cursor:not-allowed}
+@media(max-width:700px){dialog{max-height:92vh;overflow-y:auto}.qd2{padding:22px 22px 0}.qg>.qd2{padding:22px 22px 0}.qb{position:sticky;bottom:0;background:var(--bg2);padding:14px 0 calc(14px + env(safe-area-inset-bottom,0px));margin-top:6px;border-top:1px solid var(--line);flex-direction:row;flex-wrap:wrap}.qb select{flex:0 0 30%;padding:10px}.qb #qa{flex:1 1 55%;justify-content:center;padding:14px 10px}.qb a.btn{flex:1 1 calc(50% - 6px);justify-content:center;padding:12px 8px;font-size:11px}#qd .dx{z-index:5}.vb{flex-basis:130px}}
 </style>
 </head>
 <body>
@@ -212,11 +239,13 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}#wa{display:non
 <span class="kick rv">The collection</span><h2 class="rv">Pick your piece.</h2>
 <p class="sub rv">Every piece is unique and stock moves fast. Tap + to select pieces, then send your order on WhatsApp.</p>
 <div class="rings rv" id="rings"></div>
-<div class="offer rv">Jackets ₹399 · Jeans ₹299 · Tees ₹249 · Any 5 tees ₹999 · Free delivery above ₹999 · Partial COD</div>
-<div class="tools rv"><div class="srch"><input id="q" type="search" placeholder="Search jackets, brands, colours" oninput="Q=this.value;draw()" aria-label="Search"><select id="sort" onchange="SORT=this.value;draw()" aria-label="Sort"><option value="f">Sort: Featured</option><option value="pl">Price: low to high</option><option value="ph">Price: high to low</option><option value="az">Name: A to Z</option></select><button class="btn ghost sm" id="ftg" onclick="fsheet(true)">Filters</button></div>
+<div class="vibes rv" id="vibes"></div>
+<div class="offr rv"><div class="offer">Jackets ₹399 · Jeans ₹299 · Tees ₹249 · Any 5 tees ₹999 · Free delivery above ₹999 · Partial COD</div><button class="btn sm" onclick="openBd()">Build your 5 tees</button></div>
+<div class="tools rv"><div class="srch"><div class="sw"><input id="q" type="search" autocomplete="off" placeholder="Search jackets, brands, colours" oninput="Q=this.value;draw();sug(this.value)" onfocus="sug(this.value)" onblur="setTimeout(function(){document.getElementById('sug').style.display='none'},220)" aria-label="Search"><div id="sug" class="sug"></div></div><select id="sort" onchange="SORT=this.value;draw()" aria-label="Sort"><option value="f">Sort: Featured</option><option value="pl">Price: low to high</option><option value="ph">Price: high to low</option><option value="az">Name: A to Z</option></select><button class="btn ghost sm" id="ftg" onclick="fsheet(true)">Filters</button></div>
 <div id="fp" class="fp"><div class="fph"><b>Filters</b><button class="btn sm" onclick="tog(false)">Show pieces</button></div><div><b>Size</b><div id="fs" class="chips"></div></div><div><b>Colour</b><div id="fc" class="chips"></div></div></div></div>
-<div class="tabs" id="tabs"></div><div class="rbar"><span id="rc"></span><span><button id="gv" class="lnk" onclick="gridv()">1 / 2 columns</button> <button id="clr" class="lnk" onclick="clearF()">Clear all</button></span></div><div class="grid" id="grid"></div><div id="rvw"></div>
+<div class="tabs" id="tabs"></div><div class="rbar"><span id="rc"></span><span><button id="gv" class="lnk" onclick="gridv()">1 / 2 columns</button> <button id="clr" class="lnk" onclick="clearF()">Clear all</button></span></div><div class="grid" id="grid"></div><div id="rvw"></div><div class="pinc rv"><h3>Check delivery to your pincode</h3><div class="pinr"><input id="pc" inputmode="numeric" maxlength="6" placeholder="Enter your pincode" oninput="pcc()"><div id="pco">We deliver all over India.</div></div></div>
 </div></section>
+<section id="rev" style="display:none"><div class="wrap"><span class="kick rv">Real customers</span><h2 class="rv">What they say</h2><p class="sub rv">Messages we received from our customers. Tap to enlarge.</p><div class="revr rv" id="revr"></div></div></section>
 <section class="alt" id="how"><div class="wrap">
 <span class="kick rv">Simple &amp; fast</span><h2 class="rv">How to order</h2><p class="sub rv">No account needed.</p>
 <div class="steps rv">
@@ -238,6 +267,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}#wa{display:non
 <tr><th>Size</th><th>Chest (in)</th><th>Length (in)</th></tr>
 <tr><td>S</td><td>36–38</td><td>26</td></tr><tr><td>M</td><td>38–40</td><td>27</td></tr><tr><td>L</td><td>40–42</td><td>28</td></tr><tr><td>XL</td><td>42–44</td><td>29</td></tr>
 </table></div><p class="note">Measurements are a general reference and may differ slightly by piece.</p>
+<div class="cfind rv"><b>Find my size</b><input id="ch" inputmode="decimal" placeholder="Your chest (inches)" oninput="cfind()"><p id="cfo" class="note"></p></div>
 </div></section>
 <section id="faq"><div class="wrap">
 <span class="kick rv">Good to know</span><h2 class="rv">Questions</h2><p class="sub rv">Quick answers before you order.</p>
@@ -246,16 +276,19 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}#wa{display:non
 <details class="rv"><summary>How do I pay? Is COD available?</summary><p>We offer partial COD: pay an advance by UPI and the rest on delivery. We share the payment details when you confirm your order on WhatsApp.</p></details>
 <details class="rv"><summary>What if the size does not fit?</summary><p>Ask for exact measurements before ordering and we will help you pick the right size.</p></details>
 </div></section>
+<section class="alt" id="alerts"><div class="wrap"><span class="kick rv">Never miss a piece</span><h2 class="rv">Get drop alerts</h2><p class="sub rv">New pieces sell out fast. Join our WhatsApp list and we will tell you first.</p><div class="cta-row rv"><a class="btn" id="alr" href="#" target="_blank" rel="noopener">Get alerts on WhatsApp</a><button class="btn ghost" onclick="shareStore()">Share Urban Thrift</button></div></div></section>
 <section class="cta"><div class="wrap"><h2 class="rv">Get yours before it’s gone.</h2>
 <p class="sub rv">Limited stock. DM us your size and we will do the rest.</p><a class="btn rv" href="https://instagram.com/urbanthriftin">DM @urbanthriftin</a></div></section>
 </main>
-<footer><div class="wrap"><div><span class="logo" style="font-size:24px">URBAN <b>THRIFT</b></span><br>Asli Style · Asli Price</div><div>Instagram: <a href="https://instagram.com/urbanthriftin">@urbanthriftin</a><button class="up" onclick="scrollTo({top:0,behavior:'smooth'})">Back to top</button><br><a href="privacy.html">Privacy Policy</a> · © Urban Thrift</div></div></footer>
+<footer><div class="wrap"><div><span class="logo" style="font-size:24px">URBAN <b>THRIFT</b></span><br>Asli Style · Asli Price</div><div>Instagram: <a href="https://instagram.com/urbanthriftin">@urbanthriftin</a><button class="up" onclick="scrollTo({top:0,behavior:'smooth'})">Back to top</button><br><a href="shipping-returns.html">Shipping &amp; Returns</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy Policy</a> · © Urban Thrift</div></div></footer>
 <a id="wa" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
 <div id="ov" onclick="tog(false)"></div>
 <nav id="bn"><a href="#top" onclick="bnav(0)"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a><button onclick="bnav(1)"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.500 4.500-9.500 9-9.500 9z"/></svg>Saved<em id="bns" style="display:none"></em></button><button onclick="bnav(2)"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.200 12H6.200zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Cart<em id="bnc" style="display:none"></em></button><a id="bnw" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 12a8.500 8.500 0 0 1-12.500 7.500L3 21l1.500-5.500A8.500 8.500 0 1 1 21 12z"/></svg>Chat</a></nav>
 <div id="sv"><div class="svb" id="svb"><img id="svi" alt=""><div class="sbars" id="sbars"></div><div class="shd"><b>UT</b><span id="svt"></span><button onclick="svClose()" aria-label="Close">&times;</button></div><div class="svt" id="svtap"><div></div><div></div></div><div class="sft"><h3 id="svn"></h3><span class="pr" id="svp"></span><div class="row"><button class="btn ghost" id="svv">View</button><button class="btn" id="sva">+ Add to order</button></div></div></div></div>
-<aside id="cart"><div class="ch"><h3>Your order</h3><button class="x" onclick="tog(false)" aria-label="Close">×</button></div><div id="lines"></div><div class="cf"><div id="tot" style="color:var(--gold);font-size:16px;font-weight:600"></div><input id="nm" placeholder="Your name" oninput="lk()"><input id="ph" placeholder="Your phone number" inputmode="tel" oninput="lk()"><input id="pin" placeholder="Pincode" inputmode="numeric" oninput="lk()"><textarea id="ad" rows="3" placeholder="Full address (house, street, place, district, state)" oninput="lk()"></textarea><a class="btn" id="send" href="#" target="_blank" rel="noopener" onclick="return chk()">Send order on WhatsApp</a></div></aside>
-<dialog id="qd"><button class="dx" onclick="qd.close()" aria-label="Close">×</button><div class="qg"><img id="qi" alt=""><div><small id="qc" style="color:var(--rust);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:11px"></small><h3 id="qn"></h3><div id="qp" class="pr" style="font-size:22px"></div><select id="qs"></select><button class="btn" id="qa">Add to order</button><a class="btn ghost" id="qw" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a><a class="btn ghost" id="qsh" href="#" target="_blank" rel="noopener">Share on WhatsApp</a></div></div></dialog>
+<aside id="cart"><div class="ch"><h3>Your order</h3><button class="x" onclick="tog(false)" aria-label="Close">×</button></div><div id="lines"></div><div class="cf"><div id="tot" style="color:var(--gold);font-size:16px;font-weight:600"></div><input id="nm" placeholder="Your name" oninput="lk()"><input id="ph" placeholder="Your phone number" inputmode="tel" oninput="lk()"><input id="pin" placeholder="Pincode" inputmode="numeric" oninput="lk();pce()"><div id="pce" class="pce"></div><textarea id="ad" rows="3" placeholder="Full address (house, street, place, district, state)" oninput="lk()"></textarea><a class="btn" id="send" href="#" target="_blank" rel="noopener" onclick="return chk()">Send order on WhatsApp</a><a class="btn ghost" id="upi" href="#" style="display:none" target="_blank" rel="noopener">Pay advance by UPI</a></div></aside>
+<dialog id="qd"><button class="dx" onclick="qd.close()" aria-label="Close">×</button><div class="qg"><div class="qgal" id="qgal"></div><div class="qd2"><small id="qc" style="color:var(--rust);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:11px"></small><h3 id="qn"></h3><div id="qp" class="pr" style="font-size:22px"></div><p id="qm" class="qm"></p><div id="qcl"></div><div class="qb"><select id="qs"></select><button class="btn" id="qa">Add to order</button><a class="btn ghost" id="qw" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a><a class="btn ghost" id="qsh" href="#" target="_blank" rel="noopener">Share on WhatsApp</a></div></div></div></dialog>
+<dialog id="bd"><button class="dx" onclick="bd.close()" aria-label="Close">×</button><div class="bdw"><h3>Build your 5 tees</h3><p class="sub" style="margin-bottom:14px">Pick any 5 tees for ₹999. Sizes are chosen in your order.</p><div class="bar"><i id="bdb"></i></div><div id="bdg" class="bdg"></div><button class="btn" id="bda" disabled>Pick 5</button></div></dialog>
+<div id="lb" onclick="this.className=''"><img id="lbi" alt=""></div>
 <script>
 var WA="916238476326";
 var PIXEL="";   /* Meta Pixel ID, e.g. 123456789012345 */
@@ -292,7 +325,7 @@ chips("fs",SIZES,FS);chips("fc",COL.map(function(c){return[c[0],c[0]]}),FC);
 var nf=Object.keys(FS).concat(Object.keys(FC)).filter(function(k){return FS[k]||FC[k]}).length;document.getElementById("ftg").textContent="Filters"+(nf?" ("+nf+")":"");
 var r=vis();document.getElementById("rc").textContent="Showing "+r.length+" of "+P.length+" pieces"+(P.some(function(x){return x.sold})?" ("+P.filter(function(x){return x.sold}).length+" sold)":"");document.getElementById("clr").style.visibility=anyF()?"visible":"hidden";
 grid.innerHTML=r.length?r.map(function(o){var x=o.x,i=o.i,sv=SAVED.indexOf(x.no)>-1;
-return '<div class="item'+(x.sold?' sold':'')+'"><div class="ph" onclick="qv('+i+')"><img src="'+x.t+'" alt="'+x.n+'" decoding="async" onload="this.classList.add(\'ld\')"><span class="no">#'+x.no+'</span>'+(x.sold?'<span class="sb">Sold</span>':'')+'<button class="hrt'+(sv?" on":"")+'" onclick="save('+x.no+',event)" aria-label="Save">'+(sv?"♥":"♡")+'</button><span class="qv">Quick view</span></div><div class="info"><div><small>'+x.c+'</small><h3>'+x.n+'</h3><span class="pr">'+(x.p||"Ask for price")+'</span><span class="szl">'+(x.z||[]).join(" · ")+'</span>'+(x.sold?'<a class="lnk" target="_blank" rel="noopener" onclick="ev(\'Contact\')" href="'+sim(x)+'">Ask for similar</a>':'')+'</div><button class="add" '+(x.sold?'disabled':'')+' onclick="add('+i+')" aria-label="Add '+x.n+'">+</button></div></div>'}).join(""):'<div class="none">No pieces match these filters.<br><button class="lnk" style="margin-top:12px" onclick="cur=\'All\';clearF()">Clear all filters</button></div>';
+return '<div class="item'+(x.sold?' sold':'')+'"><div class="ph" onclick="qv('+i+')"><img src="'+x.t+'" alt="'+x.n+'" decoding="async" onload="this.classList.add(\'ld\')"><span class="no">#'+x.no+'</span>'+(window.JN&&JN[x.no]&&!x.sold?'<span class="jn">Just in</span>':'')+(x.sold?'<span class="sb">Sold</span>':'')+'<button class="hrt'+(sv?" on":"")+'" onclick="save('+x.no+',event)" aria-label="Save">'+(sv?"♥":"♡")+'</button><span class="qv">Quick view</span></div><div class="info"><div><small>'+x.c+'</small><h3>'+x.n+'</h3><span class="pr">'+(x.p||"Ask for price")+'</span><span class="szl">'+(x.z||[]).join(" · ")+'</span>'+(x.sold?'<a class="lnk" target="_blank" rel="noopener" onclick="ev(\'Contact\')" href="'+sim(x)+'">Ask for similar</a>':'')+'</div><button class="add" '+(x.sold?'disabled':'')+' onclick="add('+i+')" aria-label="Add '+x.n+'">+</button></div></div>'}).join(""):'<div class="none">No pieces match these filters.<br><button class="lnk" style="margin-top:12px" onclick="cur=\'All\';clearF()">Clear all filters</button></div>';
 Array.prototype.forEach.call(grid.querySelectorAll("img"),function(im){if(im.complete)im.classList.add("ld")})}
 draw();
 function sim(x){return "https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Urban Thrift, I wanted Item #"+x.no+" - "+x.n+" but it is sold. Do you have something similar?")}
@@ -300,7 +333,8 @@ var RV=[];try{RV=JSON.parse(localStorage.getItem("ut_rv")||"[]")}catch(e){}
 function rvw(){var el=document.getElementById("rvw");var L=RV.map(function(n){return P.filter(function(x){return x.no===n})[0]}).filter(Boolean);
 if(!L.length){el.innerHTML="";return}
 el.innerHTML='<h3>Recently viewed</h3><div class="rvr">'+L.map(function(x){return '<div class="rvc" onclick="qv('+P.indexOf(x)+')"><img src="'+x.t+'" alt="'+x.n+'"><span>'+x.n+'</span><em>'+(x.p||"")+'</em></div>'}).join("")+'</div>'}
-function qv(i){var x=P[i];document.getElementById("qi").src=x.img;document.getElementById("qi").alt=x.n;document.getElementById("qc").textContent=x.c+" · Item #"+x.no;document.getElementById("qn").textContent=x.n;document.getElementById("qp").textContent=x.p||"Ask for price";
+function qv(i){var x=P[i];qgalR(x);document.getElementById("qc").textContent=x.c+" · Item #"+x.no;document.getElementById("qn").textContent=x.n;document.getElementById("qp").textContent=x.p||"Ask for price";
+document.getElementById("qm").textContent=x.c==="Tees"?"Sizes S to XL. See the size guide below.":(x.chest&&x.len?"Chest "+x.chest+" in · Length "+x.len+" in":"Measurements: ask us on WhatsApp before ordering.");document.getElementById("qcl").innerHTML=ctl(x);
 var s=document.getElementById("qs");s.innerHTML=(x.z||SZ).map(function(z){return "<option>"+z+"</option>"}).join("");
 var qa=document.getElementById("qa");qa.disabled=!!x.sold;qa.textContent=x.sold?"Sold":"Add to order";qa.onclick=function(){add(i,s.value);qd.close()};ev("ViewContent",{content_name:x.n,content_ids:[String(x.no)],content_type:"product",value:x.v,currency:"INR"});
 var qw=document.getElementById("qw");qw.textContent=x.sold?"Ask for similar":"Ask on WhatsApp";qw.href=x.sold?sim(x):"https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Urban Thrift, I am interested in Item #"+x.no+" - "+x.n+". Is it available?");
@@ -348,8 +382,8 @@ document.getElementById("wa").onclick=function(){ev("Contact")};document.getElem
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
 document.querySelectorAll(".rv:not(.in)").forEach(function(e){io.observe(e)});
 function csv(s){var rows=[],r=[],c="",q=false;for(var i=0;i<s.length;i++){var ch=s[i];if(q){if(ch==='"'){if(s[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===","){r.push(c);c=""}else if(ch==="\n"){r.push(c);rows.push(r);r=[];c=""}else if(ch!=="\r")c+=ch}if(c||r.length){r.push(c);rows.push(r)}return rows}
-if(SHEET){fetch(SHEET+(SHEET.indexOf("?")>-1?"&":"?")+"t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(s){var rows=csv(s),h=rows[0].map(function(x){return x.trim().toLowerCase()}),ni=h.indexOf("item_no"),si=h.indexOf("status");if(ni<0||si<0)return;var m={};rows.slice(1).forEach(function(r){var n=parseInt(r[ni],10);if(n)m[n]=(r[si]||"").trim().toLowerCase()});
-P.forEach(function(x){if(m[x.no]!==undefined)x.sold=m[x.no]==="sold"});C=C.filter(function(l){return !P[l.i].sold});rc();draw()}).catch(function(){})}
+if(SHEET){fetch(SHEET+(SHEET.indexOf("?")>-1?"&":"?")+"t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(s){var rows=csv(s),h=rows[0].map(function(x){return x.trim().toLowerCase()}),ni=h.indexOf("item_no"),si=h.indexOf("status"),ci=h.indexOf("chest"),li=h.indexOf("length");if(ni<0||si<0)return;var m={};rows.slice(1).forEach(function(r){var n=parseInt(r[ni],10);if(n)m[n]={s:(r[si]||"").trim().toLowerCase(),c:ci>-1?parseFloat(r[ci]):0,l:li>-1?parseFloat(r[li]):0}});
+P.forEach(function(x){var e=m[x.no];if(e){x.sold=e.s==="sold";if(e.c>0)x.chest=e.c;if(e.l>0)x.len=e.l}});C=C.filter(function(l){return !P[l.i].sold});rc();draw()}).catch(function(){})}
 window.addEventListener("scroll",function(){var h=document.documentElement;document.getElementById("pb").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
 rc();
 (function(){var s=document.createElement("script");s.type="application/ld+json";s.text=JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Urban Thrift","url":"https://urbanthrift.github.io/","sameAs":["https://instagram.com/urbanthriftin"]},{"@type":"WebSite","name":"Urban Thrift","url":"https://urbanthrift.github.io/"},{"@type":"ItemList","name":"Urban Thrift collection","itemListElement":P.map(function(x,i){return{"@type":"ListItem","position":i+1,"url":"https://urbanthrift.github.io/#item-"+x.no,"name":x.n}})}]});document.head.appendChild(s)})();
@@ -398,6 +432,57 @@ tp.addEventListener("pointerup",up);tp.addEventListener("pointercancel",function
 document.getElementById("svv").onclick=function(){var x=SV.l[SV.i];svClose();qv(P.indexOf(x))};
 document.getElementById("sva").onclick=function(){var x=SV.l[SV.i];svClose();add(P.indexOf(x))};
 document.addEventListener("keydown",function(e){if(document.getElementById("sv").className!=="on")return;if(e.key==="Escape")svClose();if(e.key==="ArrowRight")svNext();if(e.key==="ArrowLeft")svPrev()})})();
+
+/* ---- v5: trust, search, bundles, delivery ---- */
+var UPI="",ADV=0;   /* UPI ID like name@upi, and advance amount in rupees */
+var REVIEWS=[];     /* e.g. ["reviews/r1.jpg","reviews/r2.jpg"] */
+var GAL={};         /* extra photos, e.g. {5:["images/g05-2.webp","images/g05-3.webp"]} */
+var DELIV=[["6","2 to 4 days"],["5","3 to 5 days"],["4","4 to 6 days"],["1","5 to 7 days"],["2","5 to 7 days"],["3","5 to 7 days"],["7","6 to 9 days"],["8","6 to 8 days"]];
+P.forEach(function(x){x.g=GAL[x.no]||[]});
+var JN={};P.slice().sort(function(a,b){return b.no-a.no}).slice(0,10).forEach(function(x){JN[x.no]=1});
+function zoomImg(s){document.getElementById("lbi").src=s;document.getElementById("lb").className="on"}
+function qgalR(x){var g=[x.img].concat(x.g||[]),el=document.getElementById("qgal");el.innerHTML=g.map(function(s){return '<img src="'+s+'" alt="'+x.n+'" onclick="zoomImg(this.src)">'}).join("")+(g.length>1?'<div class="qdots">'+g.map(function(s,k){return '<i'+(k?"":' class="on"')+'></i>'}).join("")+'</div>':"");el.scrollLeft=0}
+document.getElementById("qgal").addEventListener("scroll",function(){var d=this.querySelectorAll(".qdots i");if(!d.length)return;var k=Math.round(this.scrollLeft/this.clientWidth);d.forEach(function(e,j){e.className=j===k?"on":""})});
+function ctl(x){var want=x.c==="Jackets"?["Tees","Jeans","Tees"]:x.c==="Tees"?["Jackets","Jeans","Tees"]:["Jackets","Tees","Jackets"],out=[];want.forEach(function(c,k){var pool=P.filter(function(y){return y.c===c&&!y.sold&&y!==x&&out.indexOf(y)<0});if(pool.length)out.push(pool[(x.no*(k+3))%pool.length])});
+if(!out.length)return"";return '<div class="ctl"><b>Complete the look</b><div class="ctr">'+out.map(function(y){return '<button class="cti" onclick="qd.close();add('+P.indexOf(y)+')"><img src="'+y.t+'" alt="'+y.n+'"><span>'+y.n+'</span><em>'+(y.p||"")+' · + Add</em></button>'}).join("")+'</div></div>'}
+/* search suggestions */
+function sug(v){var b=document.getElementById("sug");v=(v||"").trim().toLowerCase();if(v.length<2){b.style.display="none";return}
+var it=P.map(function(x,i){return{x:x,i:i}}).filter(function(o){return(o.x.n+" "+o.x.col.join(" ")).toLowerCase().indexOf(v)>-1}).slice(0,4);
+var ws=cats.concat(COL.map(function(c){return c[0]})).filter(function(w){return w!=="All"&&w.toLowerCase().indexOf(v)>-1}).slice(0,2);
+var h=ws.map(function(w){return '<button class="sg w" onclick="pickW(\''+w.replace(/'/g,"")+'\')">Search “'+w+'”</button>'}).join("")+it.map(function(o){return '<button class="sg" onclick="qv('+o.i+')"><img src="'+o.x.t+'" alt=""><span>'+o.x.n+'</span><em>'+(o.x.p||"")+'</em></button>'}).join("");
+b.innerHTML=h;b.style.display=h?"block":"none"}
+function pickW(w){var cl=COL.some(function(c){return c[0]===w});if(cl){FC={};FC[w]=true;Q=""}else if(cats.indexOf(w)>-1){cur=w;Q=""}else Q=w;document.getElementById("q").value=Q;document.getElementById("sug").style.display="none";draw()}
+/* shop by vibe */
+var VIBES=[{t:"Retro windbreakers",q:"windbreaker"},{t:"Track jackets",q:"track"},{t:"Neon & bright",c:"Neon & yellow"},{t:"Baggy jeans",q:"baggy"},{t:"Graphic tees",q:"graphic"},{t:"Hoodies",q:"hood"}];
+function vMatch(v){return P.filter(function(x){return v.q?x.n.toLowerCase().indexOf(v.q)>-1:x.col.indexOf(v.c)>-1})}
+(function(){var h="";VIBES.forEach(function(v,k){var m=vMatch(v);if(m.length>=2)h+='<button class="vb" onclick="applyV('+k+')"><img src="'+m[0].t+'" alt="" loading="lazy"><span>'+v.t+'<small>'+m.length+' pieces</small></span></button>'});document.getElementById("vibes").innerHTML=h})();
+function applyV(k){var v=VIBES[k];cur="All";FS={};FC={};Q="";if(v.q)Q=v.q;else FC[v.c]=true;document.getElementById("q").value=Q;draw();document.getElementById("tabs").scrollIntoView({behavior:"smooth"})}
+/* build 5 tees */
+var bd=document.getElementById("bd"),BD=[];
+function openBd(){BD=[];bdr();bd.showModal()}
+function bdr(){var T=P.map(function(x,i){return{x:x,i:i}}).filter(function(o){return o.x.c==="Tees"&&!o.x.sold});
+document.getElementById("bdg").innerHTML=T.map(function(o){return '<div class="bdc'+(BD.indexOf(o.i)>-1?" on":"")+'" onclick="bdt('+o.i+')"><img src="'+o.x.t+'" alt="'+o.x.n+'"><span>'+o.x.n+'</span><b>✓</b></div>'}).join("");
+var n=BD.length;document.getElementById("bdb").style.width=n/5*100+"%";var a=document.getElementById("bda");a.disabled=n!==5;a.textContent=n===5?"Add 5 tees · ₹999":"Pick "+(5-n)+" more"}
+function bdt(i){var k=BD.indexOf(i);if(k>-1)BD.splice(k,1);else if(BD.length<5)BD.push(i);else toast("You already picked 5 tees");vib(8);bdr()}
+document.getElementById("bda").onclick=function(){BD.forEach(function(i){var f=C.filter(function(l){return l.i===i})[0];if(f)f.q++;else C.push({i:i,s:(P[i].z||SZ)[0],q:1});ev("AddToCart",{content_ids:[String(P[i].no)],content_type:"product",currency:"INR"})});rc();bd.close();tog(true);toast("5 tees added for ₹999")};
+bd.addEventListener("click",function(e){if(e.target===bd)bd.close()});
+/* pincode delivery estimate */
+function est(p){if(!/^\d{6}$/.test(p))return"";if(p[0]==="0")return"Please check your pincode.";var d=DELIV.filter(function(r){return r[0]===p[0]})[0];return "Delivery in about <b>"+(d?d[1]:"5 to 9 days")+"</b>. Partial COD available. Free delivery above ₹999. (Estimate, courier times vary.)"}
+function pcc(){var v=document.getElementById("pc").value.trim(),o=document.getElementById("pco");o.innerHTML=/^\d{6}$/.test(v)?est(v):"We deliver all over India. Enter your 6-digit pincode for an estimate."}
+function pce(){document.getElementById("pce").innerHTML=est(document.getElementById("pin").value.trim())}
+/* find my size */
+function cfind(){var v=parseFloat(document.getElementById("ch").value),o=document.getElementById("cfo");if(!v){o.textContent="";return}
+var s=v<=38?"S":v<=40?"M":v<=42?"L":v<=44?"XL":"";var h=s?"For tees, size <b style='color:var(--gold)'>"+s+"</b> suits a "+v+" inch chest.":"For a chest above 44 inches please message us for the right size.";
+var j=P.filter(function(x){return x.c==="Jackets"&&!x.sold&&x.chest&&x.chest>=v+2&&x.chest<=v+10});
+h+=j.length?" "+j.length+" jackets fit you in a relaxed fit (garment chest "+(v+2)+" to "+(v+10)+" in).":" For jackets and jeans we share exact measurements on WhatsApp. <a style='color:var(--gold)' target='_blank' rel='noopener' href='https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Urban Thrift, my chest is "+v+" inches. Which jackets fit me?")+"'>Send my size</a>";o.innerHTML=h}
+/* reviews */
+(function(){if(!REVIEWS.length)return;document.getElementById("rev").style.display="block";document.getElementById("revr").innerHTML=REVIEWS.map(function(s){return '<img src="'+s+'" alt="Customer message" loading="lazy" onclick="zoomImg(this.src)">'}).join("")})();
+/* alerts, share, UPI */
+document.getElementById("alr").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi Urban Thrift, please add me to your drop alerts.");
+function shareStore(){window.open("https://wa.me/?text="+encodeURIComponent("Check out Urban Thrift, premium thrift jackets, jeans and tees: https://urbanthrift.github.io/"),"_blank")}
+var _lk=lk;lk=function(){_lk();var u=document.getElementById("upi");if(UPI&&C.length){u.style.display="inline-flex";u.href="upi://pay?pa="+encodeURIComponent(UPI)+"&pn="+encodeURIComponent("Urban Thrift")+"&cu=INR&tn="+encodeURIComponent("Advance for order")+(ADV?"&am="+ADV:"")}else u.style.display="none"};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("lb").className=""});
+draw();lk();
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(function(){});
 </script>
 </body>
