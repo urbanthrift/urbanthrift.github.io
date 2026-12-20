@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Track your order · Urban Thrift</title><meta name="description" content="Enter your Urban Thrift order ID to see where your parcel is.">
+<meta name="theme-color" content="#0b0a09"><link rel="canonical" href="https://urbanthrift.github.io/urban-thrift/track.html"><link rel="manifest" href="manifest.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a09;--bg2:#141210;--fg:#efe8da;--mut:#a79f90;--rust:#d1471c;--gold:#c9ad86;--line:#2b2723;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}body{margin:0;background:radial-gradient(ellipse at 50% 0%,rgba(209,71,28,.25),transparent 55%),var(--bg);color:var(--fg);font:400 17px/1.6 Manrope,"Noto Sans Devanagari",system-ui,sans-serif;min-height:100vh}
+a{color:var(--gold)}.w{max-width:620px;margin:0 auto;padding:0 22px 70px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);margin-bottom:34px}
+.logo{font:800 28px "Big Shoulders Display",Impact,sans-serif;letter-spacing:.06em;text-decoration:none;color:var(--fg);text-transform:uppercase}.logo b{color:var(--rust)}
+h1{font:900 clamp(44px,9vw,68px)/.95 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 26px}
+form{display:flex;gap:10px;flex-wrap:wrap}input{flex:1;min-width:200px;background:var(--bg2);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:15px 22px;font:600 16px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;outline:0}input:focus{border-color:var(--gold)}
+button.go{background:var(--rust);color:#fff;border:0;border-radius:999px;padding:15px 30px;font:700 13px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+#res{margin-top:30px}.card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:24px}
+.steps{list-style:none;margin:20px 0 6px;padding:0}.steps li{position:relative;padding:0 0 22px 38px;color:var(--mut)}
+.steps li::before{content:"";position:absolute;left:8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--line)}
+.steps li::after{content:"";position:absolute;left:14px;top:22px;bottom:-2px;width:2px;background:var(--line)}.steps li:last-child::after{display:none}
+.steps li.done{color:var(--fg)}.steps li.done::before{background:var(--rust)}.steps li.done::after{background:var(--rust)}.steps li.now{color:var(--fg);font-weight:700}.steps li.now::before{box-shadow:0 0 0 6px rgba(209,71,28,.25)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.kv span{color:var(--mut)}.kv b{word-break:break-all;text-align:right}
+.btn{display:inline-block;background:none;border:1px solid var(--gold);color:var(--gold);text-decoration:none;border-radius:999px;padding:10px 18px;font:700 12px Manrope;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;margin:8px 8px 0 0}
+.note{color:var(--mut);font-size:14px;margin-top:16px}.err{color:#ffb4a0}
+.lang{background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:7px 14px;font:700 13px Manrope;cursor:pointer}
+</style></head><body><div class="w">
+<header><a class="logo" href="./">Urban <b>Thrift</b></a><div><button class="lang" id="lt" aria-label="Change language">हिं</button> <a href="./" id="back">Back to shop</a></div></header>
+<h1 id="h">Track your order</h1><p class="sub" id="s">Enter the order ID we sent you on WhatsApp (like UT-0001).</p>
+<form id="f"><input id="oid" aria-label="Order ID" placeholder="UT-0001" autocomplete="off"><button class="go" id="go">Track</button></form>
+<div id="res" aria-live="polite"></div>
+</div>
+<script>
+var WA="916238476326";
+var TRACK_CSV="";   /* Google Sheet 'Tracking (public)' published as CSV */
+var LANG="en";try{LANG=localStorage.getItem("ut_lang")||"en"}catch(e){}
+var T={en:{h:"Track your order",s:"Enter the order ID we sent you on WhatsApp (like UT-0001).",go:"Track",back:"Back to shop",ph:"UT-0001",
+none:"We could not find that order ID. Please check it, or message us on WhatsApp.",soon:"Order tracking is being set up. Please message us on WhatsApp and we will tell you where your parcel is.",wa:"Message us on WhatsApp",
+load:"Checking…",fail:"Could not load tracking right now. Please try again or message us on WhatsApp.",courier:"Courier",tn:"Tracking number",copy:"Copy number",copied:"Copied",web:"Track on courier website",
+st:["Order received","Confirmed","Advance paid","Packed","Shipped","Delivered"],cancelled:"This order was cancelled.",rto:"This parcel is returning to us. Please message us on WhatsApp.",note:"Status updates a few minutes after we change it."},
+hi:{h:"अपना ऑर्डर ट्रैक करें",s:"WhatsApp पर भेजा गया ऑर्डर ID डालें (जैसे UT-0001)।",go:"ट्रैक करें",back:"शॉप पर वापस",ph:"UT-0001",
+none:"यह ऑर्डर ID नहीं मिला। कृपया जाँच लें या हमें WhatsApp पर मैसेज करें।",soon:"ऑर्डर ट्रैकिंग अभी तैयार हो रही है। कृपया WhatsApp पर मैसेज करें, हम बता देंगे कि आपका पार्सल कहाँ है।",wa:"WhatsApp पर मैसेज करें",
+load:"जाँच रहे हैं…",fail:"अभी ट्रैकिंग लोड नहीं हो पाई। कृपया दोबारा कोशिश करें या WhatsApp पर मैसेज करें।",courier:"कूरियर",tn:"ट्रैकिंग नंबर",copy:"नंबर कॉपी करें",copied:"कॉपी हो गया",web:"कूरियर वेबसाइट पर ट्रैक करें",
+st:["ऑर्डर मिला","कन्फ़र्म","एडवांस मिला","पैक हो गया","भेज दिया","डिलीवर हो गया"],cancelled:"यह ऑर्डर रद्द हो गया है।",rto:"यह पार्सल हमारे पास वापस आ रहा है। कृपया WhatsApp पर मैसेज करें।",note:"स्टेटस बदलने के कुछ मिनट बाद अपडेट होता है।"}};
+var ST=["new","confirmed","advance paid","packed","shipped","delivered"];
+function L(k){return T[LANG][k]}
+function paint(){document.documentElement.lang=LANG;document.getElementById("h").textContent=L("h");document.getElementById("s").textContent=L("s");document.getElementById("go").textContent=L("go");document.getElementById("back").textContent=L("back");document.getElementById("oid").placeholder=L("ph");document.getElementById("lt").textContent=LANG==="hi"?"EN":"हिं";if(LANG==="hi"&&!document.getElementById("hf")){var l=document.createElement("link");l.id="hf";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap";document.head.appendChild(l)}}
+document.getElementById("lt").onclick=function(){LANG=LANG==="hi"?"en":"hi";try{localStorage.setItem("ut_lang",LANG)}catch(e){}paint();if(last)show(last)};
+function csv(s){var rows=[],r=[],c="",q=false;for(var i=0;i<s.length;i++){var ch=s[i];if(q){if(ch==='"'){if(s[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===","){r.push(c);c=""}else if(ch==="\n"){r.push(c);rows.push(r);r=[];c=""}else if(ch!=="\r")c+=ch}if(c||r.length){r.push(c);rows.push(r)}return rows}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var res=document.getElementById("res"),last=null;
+function waLink(t){return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
+function norm(v){v=String(v).trim().toUpperCase();var d=v.replace(/\D/g,"");return d?"N"+parseInt(d,10):v}
+function show(o){last=o;if(!o){res.innerHTML='<div class="card err">'+L("none")+'<br><a class="btn" target="_blank" rel="noopener" href="'+waLink("Hi Urban Thrift, I want to check my order status.")+'">'+L("wa")+'</a></div>';return}
+var s=(o.status||"").trim().toLowerCase(),h='<div class="card"><b>'+esc(o.id)+'</b>';
+if(s==="cancelled")h+='<p>'+L("cancelled")+'</p>';else if(s==="rto")h+='<p>'+L("rto")+'</p>';
+else{var k=ST.indexOf(s);if(k<0)k=0;h+='<ul class="steps">'+L("st").map(function(x,i){return '<li class="'+(i<k?"done":i===k?"done now":"")+'">'+x+'</li>'}).join("")+'</ul>'}
+if(o.courier)h+='<div class="kv"><span>'+L("courier")+'</span><b>'+esc(o.courier)+'</b></div>';
+if(o.tn){h+='<div class="kv"><span>'+L("tn")+'</span><b>'+esc(o.tn)+'</b></div><button class="btn" id="cp">'+L("copy")+'</button><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent((o.courier||"")+" tracking "+o.tn)+'">'+L("web")+'</a>'}
+h+='<p class="note">'+L("note")+'</p></div>';res.innerHTML=h;var cp=document.getElementById("cp");if(cp)cp.onclick=function(){try{navigator.clipboard.writeText(o.tn);cp.textContent=L("copied")}catch(e){}}}
+document.getElementById("f").onsubmit=function(e){e.preventDefault();var q=norm(document.getElementById("oid").value);if(!q)return;
+if(!TRACK_CSV){res.innerHTML='<div class="card">'+L("soon")+'<br><a class="btn" target="_blank" rel="noopener" href="'+waLink("Hi Urban Thrift, I want to check my order status.")+'">'+L("wa")+'</a></div>';return}
+res.innerHTML='<div class="card">'+L("load")+'</div>';
+fetch(TRACK_CSV+(TRACK_CSV.indexOf("?")>-1?"&":"?")+"t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var rows=csv(t),h=rows[0].map(function(x){return x.trim().toLowerCase()}),a=h.indexOf("order_id"),b=h.indexOf("status"),c=h.indexOf("courier"),d=h.indexOf("tracking_no");var f=null;rows.slice(1).forEach(function(r){if(a>-1&&r[a]&&norm(r[a])===q)f={id:r[a].trim(),status:r[b]||"",courier:c>-1?r[c]:"",tn:d>-1?r[d]:""}});show(f)}).catch(function(){res.innerHTML='<div class="card err">'+L("fail")+'</div>'})};
+paint();
+var qs=new URLSearchParams(location.search).get("id");if(qs){document.getElementById("oid").value=qs;document.getElementById("f").dispatchEvent(new Event("submit",{cancelable:true}))}
+</script></body></html>
