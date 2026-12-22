@@ -550,9 +550,9 @@ function setLang(){LANG=LANG==="hi"?"en":"hi";try{localStorage.setItem("ut_lang"
 if(LANG==="hi")applyLang();else document.getElementById("lt").textContent="हिं";
 
 /* ---- v7: product videos (add files, then list them here) ---- */
-var VID={};   /* e.g. {5:"videos/05.mp4"} */
+var VID={1:"videos/01.mp4",2:"videos/02.mp4",3:"videos/03.mp4",4:"videos/04.mp4",5:"videos/05.mp4",6:"videos/06.mp4",7:"videos/07.mp4",8:"videos/08.mp4",9:"videos/09.mp4",10:"videos/10.mp4"};   /* e.g. {5:"videos/05.mp4"} */
 P.forEach(function(x){x.vid=VID[x.no]||""});
-var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.play&&v.play().catch(function(){});v.style.opacity=1}else v.pause&&v.pause()})},{threshold:.5});
+var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(RM||(navigator.connection&&navigator.connection.saveData))return;v.play&&v.play().catch(function(){});v.style.opacity=1}else v.pause&&v.pause()})},{threshold:.5});
 function watchVid(){document.querySelectorAll("video.pv").forEach(function(v){if(!v._w){v._w=1;vio.observe(v)}})}
 var _draw=draw;draw=function(){_draw();watchVid()};
 draw();
